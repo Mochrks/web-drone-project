@@ -1,7 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./index.html", "./src/**/*.{js,jsx}"],
-  mode: "jit",
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
       colors: {
@@ -10,10 +9,13 @@ module.exports = {
         p1nk: "#C75AF6",
         dimWhite: "rgba(255, 255, 255, 0.7)",
         dimBlue: "rgba(9, 151, 124, 0.1)",
-        black: "#070707",
+        darkBg: "#070707",
       },
       fontFamily: {
         poppins: ["Poppins", "sans-serif"],
+      },
+      backgroundImage: {
+        "hero-pattern": "url('/src/assets/png/heropbg.png')",
       },
     },
     screens: {
@@ -23,9 +25,6 @@ module.exports = {
       md: "1060px",
       lg: "1200px",
       xl: "1700px",
-    },
-    backgroundImage: {
-      "hero-pattern": "url('/src/assets/png/heropbg.png')",
     },
   },
   plugins: [],
