@@ -1,24 +1,89 @@
 import { ShoppingCart } from "lucide-react";
-import { MAIN_MAVIC_PRODUCT, TECH_SPECS } from "../../data";
+import { SHOWCASE_DRONES, TECH_SPECS } from "../../data";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { addToCart, setCartOpen } from "../../store/slices/cartSlice";
 import { closeSpecsModal, setSpecsTab, showToast } from "../../store/slices/uiSlice";
+import type { DroneProduct, SpecGroup } from "../../types";
 import Button from "./Button";
 import Modal from "./Modal";
 
 const SpecsModal = () => {
   const dispatch = useAppDispatch();
   const { isOpen, activeTab } = useAppSelector((state) => state.ui.specsModal);
+  const showcaseIndex = useAppSelector((state) => state.product.showcaseIndex);
 
-  const activeGroup = TECH_SPECS.find((group) => group.id === activeTab) ?? TECH_SPECS[0];
+  const activeDrone = SHOWCASE_DRONES[showcaseIndex] ?? SHOWCASE_DRONES[0];
 
-  const handleAddMavic = () => {
-    dispatch(addToCart(MAIN_MAVIC_PRODUCT));
+  const dynamicSpecs: SpecGroup[] = TECH_SPECS.map((group) => {
+    if (group.id === "aircraft") {
+      return {
+        ...group,
+        specs: group.specs.map((row) => {
+          if (row.label === "Takeoff Weight") {
+            return { ...row, value: activeDrone.keySpecs.weight };
+          }
+          if (row.label === "Max Flight Time (No Wind)") {
+            return { ...row, value: activeDrone.keySpecs.flightTime };
+          }
+          if (row.label === "Max Horizontal Speed") {
+            return { ...row, value: activeDrone.keySpecs.maxSpeed };
+          }
+          return row;
+        }),
+      };
+    }
+
+    if (group.id === "camera") {
+      return {
+        ...group,
+        specs: group.specs.map((row) => {
+          if (row.label === "Image Sensor") {
+            return { ...row, value: activeDrone.keySpecs.camera };
+          }
+          if (row.label === "Video Resolution") {
+            return { ...row, value: activeDrone.keySpecs.video };
+          }
+          return row;
+        }),
+      };
+    }
+
+    return {
+      ...group,
+      specs: group.specs.map((row) =>
+        row.label === "Max Transmission Distance"
+          ? { ...row, value: activeDrone.keySpecs.range }
+          : row
+      ),
+    };
+  });
+
+  const activeGroup = dynamicSpecs.find((group) => group.id === activeTab) ?? dynamicSpecs[0];
+
+  const handleAddActiveDrone = () => {
+    const productPayload: DroneProduct = {
+      id: activeDrone.id,
+      name: activeDrone.name,
+      tagline: activeDrone.tagline,
+      category: "drones",
+      price: activeDrone.price,
+      image: activeDrone.image,
+      badge: activeDrone.series,
+      shortSpecs: [
+        activeDrone.keySpecs.camera,
+        activeDrone.keySpecs.flightTime,
+        activeDrone.keySpecs.range,
+      ],
+      description: activeDrone.tagline,
+      inStock: true,
+    };
+
+    dispatch(addToCart(productPayload));
     dispatch(closeSpecsModal());
     dispatch(setCartOpen(true));
     dispatch(
       showToast({
-        message: `${MAIN_MAVIC_PRODUCT.name} added to your cart.`,
+        message: `${activeDrone.name} added to your cart.`,
         type: "success",
       })
     );
@@ -28,8 +93,8 @@ const SpecsModal = () => {
     <Modal
       isOpen={isOpen}
       onClose={() => dispatch(closeSpecsModal())}
-      title="DJI Mavic Air 2 — Technical Specifications"
-      subtitle={activeGroup.subtitle}
+      title={`${activeDrone.name} — Technical Specifications`}
+      subtitle={activeDrone.tagline}
       maxWidthClass="max-w-3xl"
     >
       <div className="space-y-6">
@@ -39,7 +104,7 @@ const SpecsModal = () => {
           aria-label="Technical specification categories"
           className="grid grid-cols-3 gap-2 p-1 rounded-[10px] bg-white/[0.05] border border-white/10"
         >
-          {TECH_SPECS.map((group) => {
+          {dynamicSpecs.map((group) => {
             const selected = group.id === activeGroup.id;
             return (
               <button
@@ -48,7 +113,7 @@ const SpecsModal = () => {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => dispatch(setSpecsTab(group.id))}
-                className={`py-2.5 px-3 rounded-[8px] font-poppins text-[13px] sm:text-[14px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#52CCD3] ${
+                className={`h-10 px-3 rounded-[8px] font-poppins text-[13px] sm:text-[14px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#52CCD3] cursor-pointer ${
                   selected
                     ? "bg-[#52CCD3] text-[#070707] font-semibold shadow-sm"
                     : "text-dimWhite hover:text-white hover:bg-white/5"
@@ -80,15 +145,15 @@ const SpecsModal = () => {
           <div>
             <p className="text-[13px] text-dimWhite">Starting at</p>
             <p className="text-[22px] font-bold text-white">
-              ${MAIN_MAVIC_PRODUCT.price.toLocaleString()}
+              ${activeDrone.price.toLocaleString()}
               <span className="text-[12px] font-normal text-[#52CCD3] ml-2">
                 In Stock • Free Express Shipping
               </span>
             </p>
           </div>
-          <Button variant="primary" onClick={handleAddMavic} className="w-full xs:w-auto">
+          <Button variant="primary" onClick={handleAddActiveDrone} className="w-full xs:w-auto">
             <ShoppingCart className="w-4 h-4" />
-            Add Mavic Air 2 to Cart
+            Add {activeDrone.name} to Cart
           </Button>
         </div>
       </div>

@@ -20,13 +20,24 @@ import menu from "./svg/menu.svg";
 import remote from "./svg/remote.svg";
 import search from "./svg/search.svg";
 import twitter from "./svg/twitter.svg";
+import air3 from "./webp/air-3.webp";
+import avata2 from "./webp/avata-2.webp";
+import djiFpv from "./webp/dji-fpv.webp";
+import inspire3 from "./webp/inspire-3.webp";
+import matrice350 from "./webp/matrice-350.webp";
+import mavic3Pro from "./webp/mavic-3-pro.webp";
+import mini4Pro from "./webp/mini-4-pro.webp";
+import phantom4Pro from "./webp/phantom-4-pro.webp";
 
 export {
+  air3,
+  avata2,
   battery,
   camera,
   card,
   close,
   dji,
+  djiFpv,
   dm2,
   dr1,
   dr2,
@@ -38,9 +49,14 @@ export {
   fitur,
   heropbg,
   icon,
+  inspire3,
   instagram,
   linkedin,
+  matrice350,
+  mavic3Pro,
   menu,
+  mini4Pro,
+  phantom4Pro,
   remote,
   search,
   twitter,

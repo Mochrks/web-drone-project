@@ -41,6 +41,24 @@ export interface SpecGroup {
   specs: SpecRow[];
 }
 
+export interface ShowcaseDrone {
+  id: string;
+  name: string;
+  series: string;
+  tagline: string;
+  price: number;
+  image: string;
+  glowRgba: string;
+  keySpecs: {
+    weight: string;
+    flightTime: string;
+    maxSpeed: string;
+    camera: string;
+    video: string;
+    range: string;
+  };
+}
+
 export interface NavLink {
   id: string;
   title: string;
