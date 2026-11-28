@@ -83,13 +83,13 @@ const Hero = () => {
         viewport={VIEWPORT_CONFIG}
         className="flex-1 flex flex-col items-center w-full relative"
       >
-        {/* Luminous animated glow behind hero drone */}
-        <motion.div
+        {/* Luminous centered glow behind hero drone */}
+        <div
           aria-hidden="true"
-          animate={{ scale: [0.94, 1.08, 0.94], opacity: [0.45, 0.75, 0.45] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[260px] h-[220px] sm:w-[380px] sm:h-[260px] rounded-full bg-gradient-to-tr from-[#00f6ff]/40 via-[#52CCD3]/35 to-[#3b82f6]/35 blur-[85px] z-0"
-        />
+          className="pointer-events-none absolute inset-x-0 top-10 flex justify-center z-0"
+        >
+          <div className="w-[260px] h-[220px] sm:w-[380px] sm:h-[260px] rounded-full bg-gradient-to-tr from-[#00f6ff]/40 via-[#52CCD3]/35 to-[#3b82f6]/35 blur-[85px]" />
+        </div>
 
         <motion.div
           variants={fadeIn("left", "tween", 0.2, 0.8)}
