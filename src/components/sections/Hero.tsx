@@ -81,30 +81,14 @@ const Hero = () => {
         initial="hidden"
         whileInView="show"
         viewport={VIEWPORT_CONFIG}
-        className="flex-1 flex flex-col items-center w-full relative"
+        className="flex-1 flex flex-col items-center w-full"
       >
-        {/* Luminous centered glow behind hero drone */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-10 flex justify-center z-0"
-        >
-          <div className="w-[260px] h-[220px] sm:w-[380px] sm:h-[260px] rounded-full bg-gradient-to-tr from-[#00f6ff]/40 via-[#52CCD3]/35 to-[#3b82f6]/35 blur-[85px]" />
-        </div>
-
-        <motion.div
-          variants={fadeIn("left", "tween", 0.2, 0.8)}
-          className="relative z-10 w-full flex justify-center"
-        >
-          <motion.img
-            src={drone}
-            alt="DJI Mavic Air 2 aerial drone"
-            fetchPriority="high"
-            animate={{ y: [0, -12, 0], rotate: [0, 1, -1, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            whileHover={{ scale: 1.04 }}
-            className="w-full max-w-[540px] h-auto object-contain py-4 sm:py-8 drop-shadow-[0_24px_40px_rgba(0,246,255,0.2)] cursor-pointer select-none"
-          />
-        </motion.div>
+        <img
+          src={drone}
+          alt="DJI Mavic Air 2 aerial drone"
+          fetchPriority="high"
+          className="w-full max-w-[600px] lg:max-w-[650px] h-auto object-contain py-3 sm:py-6 drop-shadow-[0_24px_38px_rgba(0,0,0,0.65)] select-none"
+        />
 
         {/* Clickable Spec Bar */}
         <motion.button
