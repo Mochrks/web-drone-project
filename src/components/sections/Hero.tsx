@@ -38,15 +38,19 @@ const Hero = () => {
           videos from above.
         </motion.p>
 
-        {/* Accessible Real Buttons — replaces image-based Details & More buttons */}
+        {/* Accessible Real Buttons — equal width & height */}
         <motion.div
           variants={fadeIn("right", "tween", 0.25, 0.7)}
           className="flex flex-wrap items-center gap-4 mt-7"
         >
-          <Button variant="primary" onClick={() => dispatch(openSpecsModal("aircraft"))}>
+          <Button
+            variant="primary"
+            onClick={() => dispatch(openSpecsModal("aircraft"))}
+            className="min-w-[152px]"
+          >
             View Details
           </Button>
-          <Button variant="outline" onClick={handleLearnMore}>
+          <Button variant="outline" onClick={handleLearnMore} className="min-w-[152px]">
             Learn more
           </Button>
         </motion.div>

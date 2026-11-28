@@ -94,11 +94,11 @@ const VideoModal = () => {
 
         {/* CTAs */}
         <div className="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-white/10">
-          <Button variant="outline" onClick={handleExploreSpecs}>
+          <Button variant="outline" onClick={handleExploreSpecs} className="min-w-[152px]">
             <Sliders className="w-4 h-4" />
             Explore Specs
           </Button>
-          <Button variant="primary" onClick={handleShopNow}>
+          <Button variant="primary" onClick={handleShopNow} className="min-w-[152px]">
             <ShoppingBag className="w-4 h-4" />
             Shop Now
           </Button>
