@@ -18,15 +18,16 @@ body {
   overflow-x: hidden;
 }
 
-/* Ambient showcase gradient (clamped blur for smooth GPU rendering) */
+/* Ambient showcase gradient (vibrant cyan-blue aerospace glow) */
 .gradient-01 {
-  background-image: linear-gradient(
-    270deg,
-    rgba(82, 204, 211, 0.35) 0%,
-    rgba(190, 243, 245, 0.22) 45%,
-    rgba(51, 187, 207, 0.3) 100%
+  background-image: radial-gradient(
+    ellipse at center,
+    rgba(0, 246, 255, 0.65) 0%,
+    rgba(82, 204, 211, 0.48) 38%,
+    rgba(37, 99, 235, 0.38) 70%,
+    transparent 100%
   );
-  filter: blur(110px);
+  filter: blur(85px);
   pointer-events: none;
 }
 
