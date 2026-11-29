@@ -4,6 +4,7 @@ import { drone } from "../../assets";
 import { VIDEO_HIGHLIGHTS } from "../../data";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { openSpecsModal, setVideoModalOpen } from "../../store/slices/uiSlice";
+import { scrollToSection } from "../../utils/smoothScroll";
 import Button from "./Button";
 import Modal from "./Modal";
 
@@ -21,7 +22,7 @@ const VideoModal = () => {
 
   const handleShopNow = () => {
     dispatch(setVideoModalOpen(false));
-    document.getElementById("product")?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection("product");
   };
 
   return (

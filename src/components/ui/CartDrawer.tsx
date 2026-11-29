@@ -9,6 +9,7 @@ import {
   updateQuantity,
 } from "../../store/slices/cartSlice";
 import { showToast } from "../../store/slices/uiSlice";
+import { scrollToSection } from "../../utils/smoothScroll";
 import Button from "./Button";
 
 const CartDrawer = () => {
@@ -57,7 +58,7 @@ const CartDrawer = () => {
 
   const handleBrowseShop = () => {
     handleClose();
-    document.getElementById("product")?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection("product");
   };
 
   return (
@@ -68,6 +69,7 @@ const CartDrawer = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Shopping cart"
+          data-lenis-prevent
         >
           <motion.div
             initial={{ opacity: 0 }}

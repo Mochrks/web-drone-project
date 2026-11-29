@@ -46,6 +46,7 @@ const Modal = ({
           role="dialog"
           aria-modal="true"
           aria-label={title}
+          data-lenis-prevent
         >
           <motion.div
             initial={{ opacity: 0 }}

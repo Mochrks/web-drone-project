@@ -80,8 +80,14 @@ const DjiShowcase = () => {
         </span>
       </motion.div>
 
-      {/* Carousel Stage */}
-      <div className="relative z-10 w-full flex flex-col items-center justify-center py-6 sm:py-10">
+      {/* Carousel Stage — smooth fade-in & fade-out on scroll */}
+      <motion.div
+        variants={fadeIn("up", "tween", 0.08, 0.85)}
+        initial="hidden"
+        whileInView="show"
+        viewport={VIEWPORT_CONFIG}
+        className="relative z-10 w-full flex flex-col items-center justify-center py-6 sm:py-10"
+      >
         {/* Main Row: Left Arrow + Animated Drone + Right Arrow */}
         <div className="w-full flex items-center justify-between gap-2 sm:gap-6">
           <button
@@ -193,7 +199,7 @@ const DjiShowcase = () => {
           <Sliders className="w-4 h-4 text-[#52CCD3] group-hover:text-[#070707] transition-colors" />
           <span>Inspect Airframe Specifications</span>
         </button>
-      </div>
+      </motion.div>
     </section>
   );
 };

@@ -7,7 +7,7 @@ import { setSelectedCategory, setSelectedProductId } from "../../store/slices/pr
 import { showToast } from "../../store/slices/uiSlice";
 import styles from "../../styles/style";
 import type { DroneProduct, ProductCategory } from "../../types";
-import { fadeIn, staggerContainer, textVariant, VIEWPORT_CONFIG } from "../../utils/motion";
+import { fadeIn, textVariant, VIEWPORT_CONFIG } from "../../utils/motion";
 import Button from "../ui/Button";
 
 const CATEGORY_TABS: { id: ProductCategory; label: string }[] = [
@@ -36,29 +36,37 @@ const ShopSection = () => {
   };
 
   return (
-    <motion.section
+    <section
       id="product"
-      variants={staggerContainer(0.1, 0.1)}
-      initial="hidden"
-      whileInView="show"
-      viewport={VIEWPORT_CONFIG}
       className={`${styles.marginY} ${styles.padding} bg-discount-gradient border border-white/10 rounded-[20px] box-shadow`}
     >
       <div className="flex flex-col items-center text-center">
         <motion.p
-          variants={textVariant(0.05)}
+          variants={textVariant(0.04)}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT_CONFIG}
           className="font-poppins text-[14px] uppercase tracking-[0.2em] text-[#52CCD3] font-medium"
         >
           Parts &amp; Services
         </motion.p>
 
-        <motion.h2 variants={textVariant(0.12)} className={`${styles.heading2} text-center mt-2`}>
+        <motion.h2
+          variants={textVariant(0.12)}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT_CONFIG}
+          className={`${styles.heading2} text-center mt-2`}
+        >
           SHOP ONLINE
         </motion.h2>
 
         {/* Category Filter Pills */}
         <motion.div
-          variants={fadeIn("up", "tween", 0.18, 0.6)}
+          variants={fadeIn("up", "tween", 0.18, 0.75)}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT_CONFIG}
           role="tablist"
           aria-label="Filter products by category"
           className="flex flex-wrap justify-center gap-2.5 mt-6"
@@ -85,14 +93,15 @@ const ShopSection = () => {
         </motion.div>
       </div>
 
-      {/* Responsive Product Grid */}
-      <motion.div
-        variants={fadeIn("up", "tween", 0.25, 0.7)}
-        className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-6 mt-10"
-      >
-        {filteredProducts.map((product) => (
-          <article
+      {/* Responsive Product Grid — smooth per-card fade-in/fade-out */}
+      <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+        {filteredProducts.map((product, index) => (
+          <motion.article
             key={product.id}
+            variants={fadeIn("up", "tween", 0.05 + index * 0.06, 0.8)}
+            initial="hidden"
+            whileInView="show"
+            viewport={VIEWPORT_CONFIG}
             className="group flex flex-col justify-between rounded-[16px] bg-white/[0.04] border border-white/10 hover:border-[#52CCD3]/60 overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-14px_rgba(82,204,211,0.25)]"
           >
             <div>
@@ -158,10 +167,10 @@ const ShopSection = () => {
                 </Button>
               </div>
             </div>
-          </article>
+          </motion.article>
         ))}
-      </motion.div>
-    </motion.section>
+      </div>
+    </section>
   );
 };
 

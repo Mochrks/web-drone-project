@@ -6,19 +6,25 @@ import { setActiveFeatureId } from "../../store/slices/productSlice";
 import { openSpecsModal } from "../../store/slices/uiSlice";
 import styles, { layout } from "../../styles/style";
 import type { FeatureItem } from "../../types";
-import { fadeIn, staggerContainer, textVariant, VIEWPORT_CONFIG } from "../../utils/motion";
+import { fadeIn, textVariant, VIEWPORT_CONFIG } from "../../utils/motion";
+import { scrollToSection } from "../../utils/smoothScroll";
 import Button from "../ui/Button";
 
 interface FeatureCardProps {
   feature: FeatureItem;
+  index: number;
   isActive: boolean;
   onSelect: (feature: FeatureItem) => void;
 }
 
-const FeatureCard = ({ feature, isActive, onSelect }: FeatureCardProps) => (
-  <button
+const FeatureCard = ({ feature, index, isActive, onSelect }: FeatureCardProps) => (
+  <motion.button
     type="button"
     data-active={isActive}
+    variants={fadeIn("left", "tween", 0.06 + index * 0.08, 0.8)}
+    initial="hidden"
+    whileInView="show"
+    viewport={VIEWPORT_CONFIG}
     onClick={() => onSelect(feature)}
     className="w-full text-left flex flex-row items-start p-5 sm:p-6 rounded-[20px] feature-card glassmorphism focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#52CCD3] cursor-pointer group"
   >
@@ -44,7 +50,7 @@ const FeatureCard = ({ feature, isActive, onSelect }: FeatureCardProps) => (
         {feature.content}
       </p>
     </div>
-  </button>
+  </motion.button>
 );
 
 const FeaturesSection = () => {
@@ -57,7 +63,7 @@ const FeaturesSection = () => {
   };
 
   const handleSeeProduct = () => {
-    document.getElementById("product")?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection("product");
   };
 
   return (
@@ -65,19 +71,25 @@ const FeaturesSection = () => {
       id="about"
       className="flex md:flex-row flex-col py-16 md:py-24 gap-10 md:gap-12 items-start"
     >
-      <motion.div
-        variants={staggerContainer(0.1, 0.1)}
-        initial="hidden"
-        whileInView="show"
-        viewport={VIEWPORT_CONFIG}
-        className={layout.sectionInfo}
-      >
-        <motion.h2 variants={textVariant(0.1)} className={styles.heading2}>
+      <div className={layout.sectionInfo}>
+        <motion.h2
+          variants={textVariant(0.05)}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT_CONFIG}
+          className={styles.heading2}
+        >
           Unleash Your Creativity, <br className="sm:block hidden" /> with High-Tech Drones for
           Aerial Photography and Videography.
         </motion.h2>
 
-        <motion.p variants={textVariant(0.2)} className={`${styles.paragraph} max-w-[560px] mt-5`}>
+        <motion.p
+          variants={textVariant(0.14)}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT_CONFIG}
+          className={`${styles.paragraph} max-w-[560px] mt-5`}
+        >
           With advanced features such as obstacle avoidance, follow-me mode, and 4K video, our
           drones are the perfect tool for photographers, videographers, and hobbyists alike. Whether
           you&apos;re looking to capture breathtaking landscapes, action-packed sports events, or
@@ -85,29 +97,30 @@ const FeaturesSection = () => {
           and videography to new heights!
         </motion.p>
 
-        <motion.div variants={fadeIn("up", "tween", 0.3, 0.65)} className="mt-8">
+        <motion.div
+          variants={fadeIn("up", "tween", 0.22, 0.8)}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT_CONFIG}
+          className="mt-8"
+        >
           <Button variant="outline-lg" onClick={handleSeeProduct}>
             See Product
           </Button>
         </motion.div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        variants={fadeIn("left", "tween", 0.2, 0.75)}
-        initial="hidden"
-        whileInView="show"
-        viewport={VIEWPORT_CONFIG}
-        className="flex-1 flex flex-col gap-5 w-full"
-      >
-        {FEATURES.map((feature) => (
+      <div className="flex-1 flex flex-col gap-5 w-full">
+        {FEATURES.map((feature, index) => (
           <FeatureCard
             key={feature.id}
             feature={feature}
+            index={index}
             isActive={activeFeatureId === feature.id}
             onSelect={handleSelectFeature}
           />
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 };
